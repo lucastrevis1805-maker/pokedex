@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Pesquise Pokémon e consulte seus dados usando a PokéAPI.">
+  <title>Pokédex | Pesquisa Pokémon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div class="brand-mark" aria-hidden="true">◉</div>
+      <div>
+        <p class="eyebrow">UNIVERSO POKÉMON</p>
+        <h1>Pokédex</h1>
+      </div>
+    </header>
+
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="eyebrow">EXPLORE E DESCUBRA</p>
+      <h2 id="intro-title">Qual Pokémon você procura?</h2>
+      <p>Pesquise pelo nome ou número e descubra informações sobre ele.</p>
+    </section>
+
+    <form class="search-form" id="search-form">
+      <label class="sr-only" for="pokemon-input">Nome ou número do Pokémon</label>
+      <input
+        id="pokemon-input"
+        name="pokemon"
+        type="search"
+        placeholder="Ex.: pikachu ou 25"
+        autocomplete="off"
+        required
+      >
+      <button type="submit" id="search-button">
+        <span class="button-label">Buscar Pokémon</span>
+        <span class="button-icon" aria-hidden="true">⌕</span>
+      </button>
+    </form>
+
+    <p class="feedback" id="feedback" role="status" aria-live="polite">
+      Digite o nome ou número de um Pokémon para começar.
+    </p>
+
+    <section class="pokemon-card" id="pokemon-card" aria-label="Informações do Pokémon" hidden>
+      <div class="pokemon-visual">
+        <span class="pokemon-number" id="pokemon-number">#000</span>
+        <img id="pokemon-image" src="" alt="">
+        <p class="pokemon-caption">POKÉMON</p>
+      </div>
+
+      <div class="pokemon-info">
+        <div class="name-line">
+          <div>
+            <p class="eyebrow">POKÉMON ENCONTRADO</p>
+            <h2 id="pokemon-name">Nome</h2>
+          </div>
+          <span class="type-list" id="pokemon-types"></span>
+        </div>
+
+        <p class="description" id="pokemon-description">
+          Informações do Pokémon.
+        </p>
+
+        <div class="stats-grid">
+          <article class="stat">
+            <span class="stat-label">Altura</span>
+            <strong id="pokemon-height">—</strong>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Peso</span>
+            <strong id="pokemon-weight">—</strong>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Experiência base</span>
+            <strong id="pokemon-experience">—</strong>
+          </article>
+          <article class="stat">
+            <span class="stat-label">Habilidades</span>
+            <strong id="pokemon-abilities">—</strong>
+          </article>
+        </div>
+
+        <div class="base-stats">
+          <h3>Atributos base</h3>
+          <div id="stats-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Dados fornecidos pela <a href="https://pokeapi.co/" target="_blank" rel="noopener noreferrer">PokéAPI</a>.</p>
+    </footer>
+  </main>
+</body>
+</html>
